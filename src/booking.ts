@@ -102,6 +102,10 @@ export const bookingToolSpecs: AnyScavioToolSpec[] = [
         .describe(
           'ISO 4217 currency for prices, 3 letters (default \'USD\'). Without it Booking picks a currency itself and identical requests can disagree.',
         ),
+      market: z.string().optional()
+        .describe(
+          'Visitor country Booking prices for, two-letter code, case-insensitive (default \'us\'). Booking can show different rates, and shows taxes differently, by visitor country: \'fr\' returns what a visitor in France sees. The us default lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.',
+        ),
     }),
     call: (client, input) => client.booking.search(input),
   }),
@@ -145,6 +149,10 @@ export const bookingToolSpecs: AnyScavioToolSpec[] = [
         .describe(
           'ISO 4217 currency for prices, 3 letters (default \'USD\'). Without it Booking picks a currency itself and identical requests can disagree.',
         ),
+      market: z.string().optional()
+        .describe(
+          'Visitor country Booking prices for, two-letter code, case-insensitive (default \'us\'). Booking can show different rates, and shows taxes differently, by visitor country: \'fr\' returns what a visitor in France sees. The us default lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.',
+        ),
     }),
     call: (client, input) => client.booking.hotel(input),
   }),
@@ -187,6 +195,10 @@ export const bookingToolSpecs: AnyScavioToolSpec[] = [
       currency: z.string().optional()
         .describe(
           'ISO 4217 currency for prices, 3 letters (default \'USD\').',
+        ),
+      market: z.string().optional()
+        .describe(
+          'Visitor country Booking prices for, two-letter code, case-insensitive (default \'us\'). Booking can show different rates, and shows taxes differently, by visitor country: \'fr\' returns what a visitor in France sees. The us default lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.',
         ),
     }),
     call: (client, input) => client.booking.reviews(input),
