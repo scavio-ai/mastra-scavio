@@ -1,6 +1,6 @@
 # mastra-scavio
 
-[Scavio](https://scavio.dev) real-time data tools for [Mastra](https://mastra.ai) agents — **189 tools across 31 platforms** on one API key. Retail (Amazon, Walmart, eBay, Target, Home Depot), real estate (Zillow, Redfin), travel (Booking.com, Airbnb, Tripadvisor), local (Yelp, Google Maps), jobs (Indeed, Glassdoor, LinkedIn), software reviews (G2, Capterra), app stores (App Store, Google Play), company filings (SEC EDGAR, Companies House), ad libraries (Google Ads Transparency, Meta Ad Library), search (Google) and social (YouTube, TikTok, Instagram, X, Reddit, Threads, Kuaishou) — plus `scavioExtract`, which reads any URL as clean Markdown, and five opt-in tools that map a site's URLs, crawl a whole site or batch-extract a URL list.
+[Scavio](https://scavio.dev) real-time data tools for [Mastra](https://mastra.ai) agents — **every Scavio endpoint (2,400+ on 337 platforms)** through three agent tools or per-platform tools, plus 189 hand-written tools across 31 platforms, on one API key. Retail (Amazon, Walmart, eBay, Target, Home Depot), real estate (Zillow, Redfin), travel (Booking.com, Airbnb, Tripadvisor), local (Yelp, Google Maps), jobs (Indeed, Glassdoor, LinkedIn), software reviews (G2, Capterra), app stores (App Store, Google Play), company filings (SEC EDGAR, Companies House), ad libraries (Google Ads Transparency, Meta Ad Library), search (Google) and social (YouTube, TikTok, Instagram, X, Reddit, Threads, Kuaishou) — plus `scavioExtract`, which reads any URL as clean Markdown, and five opt-in tools that map a site's URLs, crawl a whole site or batch-extract a URL list.
 
 > **Amazon changed (breaking).** The Amazon endpoint changed in 2026-07:
 > `domain` is replaced by `country`, a two-letter marketplace code (`us`, `gb`
@@ -50,6 +50,34 @@ const agent = new Agent({
   },
 });
 ```
+
+## Every endpoint: agent tools and platform tools
+
+`createScavioTools()` builds hand-written tools for 31 platforms. Two more functions reach every Scavio endpoint (2,400+ on 337 platforms), from the tool list bundled with the `scavio` package. Both are async because that list is decoded on first use.
+
+```ts
+import { Agent } from '@mastra/core/agent';
+import { createScavioAgentTools, createScavioPlatformTools } from 'mastra-scavio';
+
+// Three tools that reach all of them: search_tools, get_tool_details, call_tool.
+// The agent searches for the right endpoint, reads its inputs and calls it.
+const research = new Agent({
+  name: 'research',
+  instructions: 'Use Scavio for live web data.',
+  model: 'openai/gpt-5-mini',
+  tools: await createScavioAgentTools(),
+});
+
+// Or every endpoint of a few platforms as its own tool: scavio_costco_gas, scavio_walmart_reviews, ...
+const retail = new Agent({
+  name: 'retail',
+  instructions: 'Answer with live store data.',
+  model: 'openai/gpt-5-mini',
+  tools: await createScavioPlatformTools(['costco', 'walmart']),
+});
+```
+
+Searching and reading a tool's details are free; calling a tool bills that endpoint's credits, stated in its description. An input the API refuses comes back with the tool's schema and is not charged. Keep platform lists short: each tool's definition is sent to the model on every turn, which is what the three agent tools avoid.
 
 ## Tools
 

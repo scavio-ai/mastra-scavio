@@ -316,3 +316,9 @@ export {
   createScavioBatchStatusTool,
   extractWebToolSpecs,
 } from './extract-web.js';
+export {
+  createScavioAgentTools,
+  createScavioPlatformTools,
+  scavioToolName,
+  type CatalogToolsOptions,
+} from './catalog.js';
