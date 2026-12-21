@@ -1,6 +1,6 @@
 {
   "name": "mastra-scavio",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Scavio real-time data tools for Mastra agents: 193 tools across 33 platforms on one API key - Google, Amazon, Walmart, eBay, Target, Home Depot, HEB, Kroger, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Yelp, Indeed, Glassdoor, G2, Capterra, App Store, Google Play, SEC EDGAR, Companies House, Google Ads Transparency, Meta Ad Library, YouTube, TikTok, TikTok Shop, Instagram, Threads, Kuaishou, X, LinkedIn, Reddit - plus extract, which reads any URL as clean Markdown, and website map, crawl and batch extract",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -80,7 +80,7 @@
     "access": "public"
   },
   "dependencies": {
-    "scavio": "^0.135.0"
+    "scavio": "^0.136.0"
   },
   "peerDependencies": {
     "@mastra/core": ">=1.0.0-0 <2.0.0-0",
